@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doce Sabores Artesanais · Piracicaba</title>
+<meta name="description" content="Bolos, pudim, potes, docinhos de festa e biscoitos amanteigados em Santa Terezinha, Piracicaba. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalto:#1E3A8A; --cobalto-fundo:#16296A; --esmalte:#F5F2EA; --esmalte-2:#ECE7DB;
+  --ferro:#2B2B2E; --ambar:#D9831F; --rosa-doce:#D23C7E;
+  --f-titulo:'Zilla Slab',Georgia,serif; --f-texto:'Rubik',system-ui,sans-serif; --aro:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--esmalte);color:var(--cobalto);font-family:var(--f-texto);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.rotulo{font-family:var(--f-texto);font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:600;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.4vw,76px)}
+h2 em,h1 em{font-style:italic;font-weight:500}
+
+/* botão: plaquinha esmaltada */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-texto);font-weight:500;font-size:15px;
+  text-decoration:none;background:var(--cobalto);color:var(--esmalte);padding:14px 22px;border-radius:999px;
+  box-shadow:inset 0 0 0 2px var(--cobalto),inset 0 0 0 4px var(--esmalte);transition:background .2s,transform .2s}
+.btn:hover{background:var(--cobalto-fundo);transform:translateY(-1px)}
+.btn--ambar{background:var(--ambar);color:#24160A;box-shadow:inset 0 0 0 2px var(--ambar),inset 0 0 0 4px #F7E3C6}
+.btn--ambar:hover{background:#C8741A}
+.seta{display:inline-block;width:18px;height:2px;background:currentColor;position:relative}
+.seta::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+
+/* ---------- topo ---------- */
+.barra{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--cobalto)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.marca{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.marca b{font-family:var(--f-titulo);font-weight:700;font-size:26px;color:var(--rosa-doce)}
+.marca span{font-family:var(--f-titulo);font-style:italic;font-size:19px;color:var(--cobalto)}
+.barra nav{display:flex;gap:26px}
+.barra nav a{text-decoration:none;font-size:14.5px;font-weight:500}
+.barra nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.barra .btn{padding:10px 18px;font-size:14px}
+
+.topo{padding:64px 0 88px;position:relative}
+.topo .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.topo h1{font-size:clamp(50px,6.6vw,98px)}
+.topo .rotulo{display:flex;gap:14px;align-items:center;margin-bottom:26px}
+.topo .rotulo::before{content:"";width:34px;height:2px;background:var(--ambar)}
+.topo p.lead{font-size:19px;max-width:30em;margin:28px 0 34px;color:#2A3F7E}
+.topo .acoes{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.topo .acoes a.link{font-weight:500;text-underline-offset:5px}
+
+/* prato fundo de ágata visto de cima */
+.prato{position:relative;aspect-ratio:1;border-radius:50%;background:var(--cobalto);padding:12px;
+  box-shadow:0 30px 60px -30px rgba(22,41,106,.45)}
+.prato .esmalte{width:100%;height:100%;border-radius:50%;background:var(--esmalte);padding:5.5%;
+  box-shadow:inset 0 0 0 1px rgba(30,58,138,.15),inset 0 10px 30px rgba(30,58,138,.10)}
+.prato img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.lasca{position:absolute;width:30px;height:20px;background:var(--ferro);
+  clip-path:polygon(8% 30%,30% 6%,58% 14%,84% 4%,100% 40%,78% 70%,90% 96%,52% 84%,22% 100%,0 70%);
+  box-shadow:0 0 0 2px var(--esmalte)}
+.lasca::after{content:"";position:absolute;inset:3px;background:#46413B;clip-path:inherit;opacity:.6}
+.prato .lasca{top:12.5%;right:16.5%;transform:rotate(36deg)}
+.topo .plaquinha{position:absolute;left:-6%;bottom:6%;background:var(--esmalte);border:2px solid var(--cobalto);
+  border-radius:14px;padding:12px 18px;font-family:var(--f-titulo);font-style:italic;font-size:19px;line-height:1.2;
+  box-shadow:4px 4px 0 var(--cobalto)}
+.topo .plaquinha small{display:block;font-family:var(--f-texto);font-style:normal;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);font-weight:600;margin-bottom:2px}
+
+/* faixa de borda cobalto, como o aro */
+.aro{height:14px;background:var(--cobalto);position:relative}
+.aro::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--esmalte);opacity:.35}
+
+/* ---------- a louça (cardápio) ---------- */
+.louca{padding:110px 0 120px}
+.cabeca{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:64px}
+.cabeca p{max-width:25em;color:#2A3F7E}
+.pecas{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 40px}
+.peca{display:flex;flex-direction:column;gap:18px}
+.peca .moldura{position:relative;background:var(--cobalto);padding:var(--aro)}
+.peca .moldura .in{background:var(--esmalte);padding:12px;position:absolute;inset:var(--aro)}
+.peca .moldura img{width:100%;height:100%;object-fit:cover}
+.peca .lasca{transform:scale(.8)}
+.peca h3{font-size:31px}
+.peca p{color:#2A3F7E;max-width:28em}
+.peca .linha{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid var(--cobalto);padding-top:12px}
+.peca .linha a{font-weight:500;font-size:15px;text-decoration:none;display:inline-flex;gap:10px;align-items:center}
+.peca .linha a:hover{color:var(--ambar)}
+/* formatos */
+.oval{grid-column:1 / span 8}
+.oval .moldura{border-radius:50%;aspect-ratio:16/9}
+.oval .moldura .in,.oval .moldura img{border-radius:50%}
+.oval .lasca{left:6%;top:24%;transform:rotate(-30deg) scale(.9)}
+.redondo{grid-column:9 / span 4;align-self:center}
+.redondo .moldura{border-radius:50%;aspect-ratio:1}
+.redondo .moldura .in,.redondo .moldura img{border-radius:50%}
+.redondo .lasca{right:8%;bottom:12%;transform:rotate(60deg) scale(.7)}
+.caneca{grid-column:1 / span 4}
+.caneca .moldura{border-radius:10px 10px 26px 26px;aspect-ratio:3/4;margin-right:46px}
+.caneca .moldura .in{border-radius:6px 6px 22px 22px}
+.caneca .moldura img{border-radius:4px 4px 18px 18px}
+.caneca .moldura::after{content:"";position:absolute;right:-48px;top:22%;width:46px;height:42%;
+  border:var(--aro) solid var(--cobalto);border-left:none;border-radius:0 40px 40px 0}
+.caneca .lasca{left:14%;top:-6px;transform:rotate(8deg) scale(.7)}
+.assadeira{grid-column:5 / span 4}
+.assadeira .moldura{border-radius:18px;aspect-ratio:3/4}
+.assadeira .moldura .in{border-radius:13px}
+.assadeira .moldura img{border-radius:8px}
+.assadeira .lasca{right:-4px;top:40%;transform:rotate(90deg) scale(.7)}
+.tigela{grid-column:9 / span 4}
+.tigela .moldura{border-radius:50%;aspect-ratio:1}
+.tigela .moldura .in,.tigela .moldura img{border-radius:50%}
+.tigela .moldura .in{padding:22px}
+.tigela .lasca{left:12%;bottom:10%;transform:rotate(-20deg) scale(.7)}
+.pecas .num{font-family:var(--f-texto);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ambar)}
+
+/* ---------- no quintal ---------- */
+.quintal{background:var(--cobalto-fundo);color:var(--esmalte);padding:120px 0;position:relative;overflow:hidden}
+.quintal::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#F5F2EA 1.2px,transparent 1.4px);background-size:22px 22px}
+.quintal .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;position:relative}
+.quintal h2{color:var(--esmalte)}
+.quintal p{color:#C9D3EE;font-size:18.5px;margin-top:26px;max-width:26em}
+.quintal .rotulo{color:var(--ambar);margin-bottom:22px}
+.mural{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.mural figure{background:var(--esmalte);padding:10px;border-radius:14px;box-shadow:0 0 0 var(--aro) #2E4C9E}
+.mural figure:nth-child(2){margin-top:60px}
+.mural figure:nth-child(3){margin-top:20px}
+.mural img{aspect-ratio:3/4;object-fit:cover;border-radius:8px;width:100%}
+.mural figcaption{color:var(--cobalto);font-size:13px;padding:10px 4px 2px;font-weight:500}
+
+/* ---------- presente ---------- */
+.presente{padding:120px 0}
+.presente .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.bandeja{position:relative;background:var(--cobalto);padding:var(--aro);border-radius:22px}
+.bandeja .in{background:var(--esmalte);padding:14px;border-radius:17px}
+.bandeja img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;object-position:50% 62%}
+.bandeja .lasca{left:-6px;top:30%;transform:rotate(80deg) scale(.8)}
+.presente p{color:#2A3F7E;margin:22px 0 30px;max-width:24em}
+.presente .mini{display:flex;gap:18px;align-items:center;margin-top:40px;padding-top:26px;border-top:2px solid var(--cobalto)}
+.presente .mini img{flex:none;width:120px;height:120px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 4px var(--esmalte),0 0 0 8px var(--cobalto)}
+.presente .mini p{margin:0;font-size:15.5px}
+.presente .mini b{font-family:var(--f-titulo);font-size:21px;display:block;color:var(--cobalto);font-weight:600}
+
+/* ---------- como pedir: canecas penduradas ---------- */
+.pedir{background:var(--esmalte-2);padding:110px 0 120px}
+.pedir h2{margin-bottom:70px;text-align:center}
+.trilho{height:8px;background:var(--cobalto);border-radius:4px;margin:0 4%;position:relative}
+.canecas{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0 6%}
+.cnc{position:relative;padding-top:48px;text-align:center}
+.cnc::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:40px;margin-left:-11px;
+  border:3px solid var(--ferro);border-top:none;border-radius:0 0 14px 14px;clip-path:inset(4px 0 0 0)}
+.cnc .corpo{position:relative;margin:0 auto;width:min(230px,80%);background:var(--cobalto);padding:var(--aro);border-radius:8px 8px 30px 30px}
+.cnc .corpo .in{background:var(--esmalte);border-radius:4px 4px 25px 25px;padding:22px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.cnc .corpo::after{content:"";position:absolute;right:-34px;top:24%;width:34px;height:44%;border:var(--aro) solid var(--cobalto);border-left:none;border-radius:0 30px 30px 0}
+.cnc .n{font-family:var(--f-titulo);font-weight:700;font-size:58px;line-height:1;color:var(--ambar)}
+.cnc h3{font-size:24px;margin-top:8px}
+.cnc p{margin-top:16px;color:#2A3F7E;max-width:17em;margin-inline:auto}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--cobalto);color:var(--esmalte);padding:100px 0 40px}
+.rodape .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:56px;align-items:center}
+.adesivo{width:190px;height:190px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--esmalte)}
+.rodape h2{color:var(--esmalte);font-size:clamp(38px,4.6vw,64px)}
+.rodape address{font-style:normal;margin-top:18px;color:#C9D3EE;font-size:17px}
+.rodape .fim{margin-top:80px;border-top:1px solid rgba(245,242,234,.25);padding-top:22px;display:flex;justify-content:space-between;gap:20px;font-size:13.5px;color:#AEBBE0}
+
+/* entrada */
+@media (prefers-reduced-motion:no-preference){
+  .topo .prato{animation:pousa 1s cubic-bezier(.2,.7,.2,1) both}
+  .topo .texto>*{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}
+  .topo .texto>*:nth-child(2){animation-delay:.08s}.topo .texto>*:nth-child(3){animation-delay:.16s}.topo .texto>*:nth-child(4){animation-delay:.24s}
+  @keyframes pousa{from{opacity:0;transform:translateY(30px) rotate(-14deg) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .peca .moldura{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .peca:hover .moldura{transform:translateY(-4px) rotate(-.6deg)}
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width:960px){
+  .barra nav{display:none}
+  .topo .wrap,.quintal .wrap,.presente .wrap{grid-template-columns:1fr;gap:48px}
+  .topo{padding-top:40px}
+  .topo .plaquinha{left:0}
+  .cabeca{flex-direction:column;align-items:start;gap:18px}
+  .pecas{grid-template-columns:1fr 1fr;gap:56px 28px}
+  .oval{grid-column:1 / -1}.redondo,.caneca,.assadeira,.tigela{grid-column:auto}
+  .canecas{grid-template-columns:1fr;gap:20px}
+  .trilho{display:none}
+  .cnc{padding-top:0}.cnc::before{display:none}
+  .rodape .wrap{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .marca span{display:none}
+  .barra .btn{padding:9px 14px;font-size:13px}
+  .pecas{grid-template-columns:1fr}
+  .caneca .moldura{margin-right:46px}
+  .peca h3{font-size:28px}
+  .mural{grid-template-columns:1fr 1fr}
+  .mural figure:nth-child(3){display:none}
+  .louca,.presente,.quintal,.pedir{padding:80px 0}
+  .topo .plaquinha{font-size:16px;padding:10px 14px}
+  .rodape .fim{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Doce Sabores Artesanais"><b>Doce</b><span>Sabores Artesanais</span></a>
+    <nav aria-label="Seções">
+      <a href="#louca">Os doces</a>
+      <a href="#presente">Pra presentear</a>
+      <a href="#pedir">Como pedir</a>
+      <a href="#onde">Onde</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5519998603410?text=Oi!%20Vi%20o%20site%20da%20Doce%20Sabores%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="topo">
+  <div class="wrap">
+    <div class="texto">
+      <p class="rotulo">Santa Terezinha · Piracicaba</p>
+      <h1>Doce de casa, servido <em>na louça de ágata.</em></h1>
+      <p class="lead">Pudim, bolos, potes, docinhos de festa e biscoito amanteigado da Doce Sabores Artesanais. Escolha o seu e peça direto pelo WhatsApp.</p>
+      <div class="acoes">
+        <a class="btn btn--ambar" href="https://wa.me/5519998603410?text=Oi!%20Vi%20o%20site%20da%20Doce%20Sabores%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Fazer um pedido <span class="seta"></span></a>
+        <a class="link" href="#louca">Ver os doces</a>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="prato">
+        <div class="esmalte"><img src="img/pudim.jpg" alt="Pudim com calda de caramelo num prato branco de ágata com borda azul" width="1200" height="1200"></div>
+        <span class="lasca" aria-hidden="true"></span>
+      </div>
+      <p class="plaquinha"><small>Nº 03 · prato fundo</small>Pudim de calda</p>
+    </div>
+  </div>
+</section>
+<div class="aro" aria-hidden="true"></div>
+
+<section class="louca" id="louca">
+  <div class="wrap">
+    <div class="cabeca">
+      <h2>A louça <em>do dia</em></h2>
+      <p>Cada doce na peça em que ele cai melhor. Toque em “pedir este” e a mensagem já vai pronta pro WhatsApp.</p>
+    </div>
+    <div class="pecas">
+      <article class="peca oval">
+        <div class="moldura"><div class="in"><img src="img/hero.jpg" alt="Bolo de brownie com ganache, rosetas e morangos numa travessa oval de ágata" loading="lazy"></div><span class="lasca" aria-hidden="true"></span></div>
+        <span class="num">Nº 01 · travessa oval</span>
+        <h3>Bolo de brownie com ganache</h3>
+        <p>Pedaços de brownie em volta, ganache escorrendo, rosetas de chocolate e de creme e morango por cima.</p>
+        <div class="linha"><span class="rotulo">Bolo</span><a href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20o%20bolo%20de%20brownie%20com%20ganache%20e%20queria%20encomendar." target="_blank" rel="noopener">Pedir este <span class="seta"></span></a></div>
+      </article>
+      <article class="peca redondo">
+        <div class="moldura"><div class="in"><img src="img/bolo.jpg" alt="Bolo redondo com ganache, granulado e fios de chocolate num prato de ágata" loading="lazy"></div><span class="lasca" aria-hidden="true"></span></div>
+        <span class="num">Nº 02 · prato raso</span>
+        <h3>Bolo com fios de chocolate</h3>
+        <p>Cobertura clara, fios de chocolate e ganache com granulado no topo.</p>
+        <div class="linha"><span class="rotulo">Bolo</span><a href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20o%20bolo%20com%20fios%20de%20chocolate%20e%20queria%20encomendar." target="_blank" rel="noopener">Pedir este <span class="seta"></span></a></div>
+      </article>
+      <article class="peca caneca">
+        <div class="moldura"><div class="in"><img src="img/pote.jpg" alt="Pote de maracujá com chocolate num pires de ágata" loading="lazy"></div><span class="lasca" aria-hidden="true"></span></div>
+        <span class="num">Nº 04 · pires</span>
+        <h3>Pote de maracujá com chocolate</h3>
+        <p>Mousse de maracujá por baixo, camada de chocolate e raspas por cima.</p>
+        <div class="linha"><span class="rotulo">Pote</span><a href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20o%20pote%20de%20maracuj%C3%A1%20com%20chocolate%20e%20queria%20pedir." target="_blank" rel="noopener">Pedir este <span class="seta"></span></a></div>
+      </article>
+      <article class="peca assadeira">
+        <div class="moldura"><div class="in"><img src="img/docinhos.jpg" alt="Brigadeiros com confeitos coloridos e docinhos verdes numa assadeira de ágata" loading="lazy"></div><span class="lasca" aria-hidden="true"></span></div>
+        <span class="num">Nº 05 · assadeira</span>
+        <h3>Docinhos de festa</h3>
+        <p>Brigadeiro com confeito colorido e docinho no açúcar, nas cores da sua festa.</p>
+        <div class="linha"><span class="rotulo">Festa</span><a href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20os%20docinhos%20de%20festa%20e%20queria%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir este <span class="seta"></span></a></div>
+      </article>
+      <article class="peca tigela">
+        <div class="moldura"><div class="in"><img src="img/biscoitos.jpg" alt="Biscoitos amanteigados numa tigela de ágata" loading="lazy"></div><span class="lasca" aria-hidden="true"></span></div>
+        <span class="num">Nº 06 · tigela</span>
+        <h3>Biscoito amanteigado</h3>
+        <p>Rosetas de massa amanteigada, algumas com gotas de chocolate, no saquinho com o selo da casa.</p>
+        <div class="linha"><span class="rotulo">Biscoito</span><a href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20os%20biscoitos%20amanteigados%20e%20queria%20pedir." target="_blank" rel="noopener">Pedir este <span class="seta"></span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quintal" id="quintal">
+  <div class="wrap">
+    <div>
+      <p class="rotulo">Fotos de verdade</p>
+      <h2>Tudo sai <em>pro quintal</em> antes de sair pra você.</h2>
+      <p>As fotos da Doce Sabores são tiradas ali fora, na luz do dia, entre o mandacaru e as samambaias. Sem filtro de vitrine: o doce do jeito que ele fica.</p>
+    </div>
+    <div class="mural">
+      <figure><img src="img/real-f9.jpg" alt="Saquinhos de biscoito amanteigado com o selo Doce Sabores Artesanais" loading="lazy"><figcaption>Biscoito no saquinho com selo</figcaption></figure>
+      <figure><img src="img/real-f4.jpg" alt="Bandeja de docinhos em forminhas pink" loading="lazy" style="object-position:40% 50%"><figcaption>Docinho na forminha pink</figcaption></figure>
+      <figure><img src="img/real-f3.jpg" alt="Pudim num pratinho branco entre plantas" loading="lazy"><figcaption>Pudim, entre as plantas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="presente" id="presente">
+  <div class="wrap">
+    <div class="bandeja">
+      <div class="in"><img src="img/real-f6.jpg" alt="Cesta com biscoitos em forma de coração e flor, cookies, brownie e bolinho com laço pink" loading="lazy"></div>
+      <span class="lasca" aria-hidden="true"></span>
+    </div>
+    <div>
+      <p class="rotulo" style="color:var(--ambar)">Pra presentear</p>
+      <h2>Uma cesta <em>com um pouco de tudo.</em></h2>
+      <p>Biscoito de coração e de florzinha, cookie, brownie e bolinho com laço, tudo arrumado numa cesta. Conta pra quem é e a gente monta junto com você.</p>
+      <a class="btn" href="https://wa.me/5519998603410?text=Oi!%20Vi%20no%20site%20a%20cesta%20de%20presente%20e%20queria%20montar%20uma." target="_blank" rel="noopener">Montar uma cesta <span class="seta"></span></a>
+      <div class="mini">
+        <img src="img/real-f2.jpg" alt="Dois ovos de colher de chocolate numa caixa kraft" loading="lazy" style="object-position:45% 55%">
+        <p><b>Na Páscoa, ovo de colher</b>Recheado, com granulado ou fios de chocolate, na caixinha kraft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pedir" id="pedir">
+  <div class="wrap">
+    <h2>Como pedir, <em>em três canecas</em></h2>
+    <div class="trilho" aria-hidden="true"></div>
+    <div class="canecas">
+      <div class="cnc"><div class="corpo"><div class="in"><span class="n">1</span><h3>Escolha o doce</h3></div></div><p>Bolo, pudim, pote, docinho ou cesta. Pode ser mais de um.</p></div>
+      <div class="cnc"><div class="corpo"><div class="in"><span class="n">2</span><h3>Chame no zap</h3></div></div><p>Toque em “pedir este” e a mensagem já vai escrita.</p></div>
+      <div class="cnc"><div class="corpo"><div class="in"><span class="n">3</span><h3>Combine os detalhes</h3></div></div><p>Tamanho, data e valores, a gente acerta na conversa.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" id="onde">
+  <div class="wrap">
+    <img class="adesivo" src="img/adesivo.jpg" alt="Selo redondo Doce Sabores Artesanais">
+    <div>
+      <h2>Doce Sabores <em>Artesanais</em></h2>
+      <address>R. Natividade da Serra · Santa Terezinha · Piracicaba-SP<br>WhatsApp (19) 99860-3410</address>
+    </div>
+    <a class="btn btn--ambar" href="https://wa.me/5519998603410?text=Oi!%20Vi%20o%20site%20da%20Doce%20Sabores%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp <span class="seta"></span></a>
+  </div>
+  <div class="wrap fim"><span>Doce Sabores Artesanais · Piracicaba</span><span>Primeira versão do site, feita pra vocês verem como ficaria.</span></div>
+</footer>
+</body>
+</html>
